@@ -1,0 +1,88 @@
+[
+  {
+    "id": "mate-01",
+    "title": "Төвөөс өгсөн мат",
+    "difficulty": "easy",
+    "theme": "Хатан",
+    "instruction": "Мат нэг нүүдэлд.",
+    "fen": "r1bqkbnr/ppppp2p/n4p2/6p1/2P5/4P2P/PP1P1PP1/RNBQKBNR w KQkq - 0 4",
+    "solution": [
+      "d1h5"
+    ],
+    "sideToMove": "w"
+  },
+  {
+    "id": "mate-02",
+    "title": "Хааны тор",
+    "difficulty": "easy",
+    "theme": "Хатан",
+    "instruction": "Мат нэг нүүдэлд.",
+    "fen": "4R3/7k/1p3p1b/6Q1/2K2b1P/P6N/2n1P3/5B2 w - - 1 53",
+    "solution": [
+      "g5g8"
+    ],
+    "sideToMove": "w"
+  },
+  {
+    "id": "mate-03",
+    "title": "Тэрэгний шулуун",
+    "difficulty": "medium",
+    "theme": "Тэрэг",
+    "instruction": "Мат нэг нүүдэлд.",
+    "fen": "8/5Br1/6b1/2N2kp1/1p1P3p/2n1Rp1P/3K4/8 w - - 0 57",
+    "solution": [
+      "e3f3"
+    ],
+    "sideToMove": "w"
+  },
+  {
+    "id": "mate-04",
+    "title": "Тэмээний диагональ",
+    "difficulty": "medium",
+    "theme": "Тэмээ",
+    "instruction": "Мат нэг нүүдэлд.",
+    "fen": "8/R1p5/1p6/1k1P1p2/3P3n/2P5/1P2b3/4KBB1 w - - 0 43",
+    "solution": [
+      "f1e2"
+    ],
+    "sideToMove": "w"
+  },
+  {
+    "id": "mate-05",
+    "title": "Морины мат",
+    "difficulty": "hard",
+    "theme": "Морь",
+    "instruction": "Мат нэг нүүдэлд.",
+    "fen": "1n5k/8/8/1b2P2p/1R1PP3/4K3/5rbn/4R3 b - - 7 53",
+    "solution": [
+      "h2g4"
+    ],
+    "sideToMove": "b"
+  },
+  {
+    "id": "mate-06",
+    "title": "Хамгаалалтыг сэтэл",
+    "difficulty": "hard",
+    "theme": "Хатан",
+    "instruction": "Мат нэг нүүдэлд.",
+    "fen": "2b2k2/5r1p/p3p2P/P3N3/8/1p3QK1/1P2P3/6N1 w - - 3 57",
+    "solution": [
+      "f3f7"
+    ],
+    "sideToMove": "w"
+  },
+  {
+    "id": "mate-07",
+    "title": "Албадсан хариу",
+    "difficulty": "hard",
+    "theme": "Мат хоёр нүүдэлд",
+    "instruction": "Шах өг. Өрсөлдөгчийн албадсан нүүдлийн дараа мат тавь.",
+    "fen": "r3R3/6k1/2P5/1pp2p2/6p1/4q1br/4R3/4RK2 b - - 0 49",
+    "solution": [
+      "h3h1",
+      "f1g2",
+      "e3f3"
+    ],
+    "sideToMove": "b"
+  }
+]

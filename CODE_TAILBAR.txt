@@ -304,3 +304,148 @@ position: relative/absolute: жижиг элементийг өөр элемен
 
 Ингээд л боллоо: HTML нь тоглоомын байшинг барьж, CSS нь өнгөөр будаж,
 хөтөч нь бэлэн зүйлийг дэлгэц дээр харуулна.
+
+11. Lab 8: Bootstrap ба Tailwind CSS-ийн харьцуулалт
+----------------------------------------------------
+Lab 8 дээр нэг ижил санаатай фото цомгийг хоёр өөр CSS framework ашиглан
+хийсэн. Сэдэв нь хоолны зурагтай "Агшнууд" нэртэй цомог юм. Зургуудыг
+өмнөх Lab 7-ийн lab7/img/photo1.jpg - photo6.jpg файлуудаас дахин ашигласан.
+
+Lab 8-ийн эхний хуудас болох Lab8.html нь сонголтын хуудас юм. Энэ хуудас:
+- Lab 8-ийн зорилгыг "Bootstrap ба Tailwind CSS-ээр бүтээсэн ижил фото
+  цомгийн хоёр хувилбар" гэж тайлбарлана.
+- Бүх лабораторийн жагсаалт руу буцах холбоос өгнө.
+- Bootstrap хувилбар болон Tailwind хувилбар руу тус тус орох хоёр холбоостой.
+- CSS файлын хэмжээ, нэг card-ийн class-ийн тоо, Lighthouse Performance
+  оноог хүснэгтээр харьцуулна.
+
+Lab 8-ийн бүтэц:
+- Lab8.html: хоёр хувилбарыг сонгох, харьцуулах хуудас.
+- lab8/bootstrap/index.html: Bootstrap ашигласан фото цомог.
+- lab8/bootstrap/style.css: Bootstrap-ийн дээр нэмсэн цөөн custom загвар.
+- lab8/bootstrap/script.js: dark mode болон form validation.
+- lab8/tailwind/index.html: Tailwind CSS ашигласан фото цомог.
+- lab8/tailwind/input.css: Tailwind-ийн эх код, theme болон component-ууд.
+- lab8/tailwind/style.css: input.css-ээс build-ээр үүссэн minified CSS.
+- lab8/tailwind/script.js: dark mode болон form validation.
+
+11.1 Bootstrap хувилбарт яг юу хийсэн бэ?
+------------------------------------------
+lab8/bootstrap/index.html дотор Bootstrap 5.3.8-ийг CDN-ээр холбоно:
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+Ингэснээр Bootstrap-ийн бэлэн class-уудыг нэмэлтээр олон CSS бичихгүйгээр
+ашигласан. Жишээ нь:
+- navbar, navbar-expand-lg, navbar-toggler: дээд цэсийг хийж, жижиг
+  дэлгэц дээр цэсийг эвхэгддэг болгосон.
+- container: контентыг төвд байрлуулж, дэлгэцийн захын зайг тохируулсан.
+- row, row-cols-1, row-cols-md-2, row-cols-lg-3, g-4: зургуудыг responsive
+  grid болгосон. Утас дээр 1, дунд дэлгэц дээр 2, том дэлгэц дээр 3 багана.
+- card, card-body, card-img-top, h-100, shadow-sm: зураг бүрийг ижил
+  хэмжээтэй карт болгон зохион байгуулсан.
+- btn, btn-sm: товчлууруудын бэлэн Bootstrap загварыг ашигласан.
+- py-5, mb-4, text-secondary, d-flex зэрэг utility class-уудаар зай,
+  өнгө, байрлалыг тохируулсан.
+
+Bootstrap хуудсанд дараах хэсгүүд байна:
+1. Дээд navbar: "АГШНУУД." брэнд, Lab 8, Цомог, Холбоо барих холбоосууд
+   болон Dark mode товч.
+2. Танилцуулах header: Lab 8-ийн нэр, тайлбар, цомог руу гүйлгэх товч.
+3. Зургийн цомог: 6 ширхэг article/card. Card бүр зураг, ангилал, гарчиг,
+   тайлбар, "Жорыг мэдэх" товчтой.
+4. Холбоо барих form: нэр болон email гэсэн required талбарууд, илгээх товч.
+5. Footer: нүүр хуудас руу буцах холбоос.
+
+lab8/bootstrap/style.css дотор framework-ээс ялгаатай өөрийн загваруудыг
+нэмсэн. --brand хувьсагч нь үндсэн ногоон өнгийг хадгална. .btn-brand нь
+өөрийн ногоон товч, .eyebrow нь жижиг үсэгтэй ангиллын гарчиг, .gallery-image
+нь зургуудыг 260px өндөртэй, object-fit: cover байдлаар ижил харагдуулна.
+
+Bootstrap-ийн script.js хоёр үйлдэлтэй:
+- Dark mode: html элементийн data-bs-theme утгыг light/dark болгон сольж,
+  Bootstrap өөрийн өнгөний системийг ашиглана. Сонголтыг
+  localStorage-ийн lab8-bootstrap-theme түлхүүрт хадгалдаг тул хуудсыг
+  дахин нээхэд өмнөх theme хэвээр байна.
+- Form validation: needs-validation form submit хийхэд эхлээд browser-ийн
+  checkValidity() шалгалтыг ажиллуулна. Нэр эсвэл email хоосон/буруу бол
+  was-validated class нэмэгдэж, invalid-feedback мессеж харагдана. Зөв
+  бол "Амжилттай илгээгдлээ." гэж харуулаад form-ийг цэвэрлэнэ. Энэ нь
+  бодит сервер рүү мэдээлэл хадгалахгүй, зөвхөн frontend-ийн жишээ үйлдэл.
+
+11.2 Tailwind хувилбарт яг юу хийсэн бэ?
+-----------------------------------------
+lab8/tailwind/index.html нь Bootstrap-ийнхтэй ижил агуулгыг Tailwind-ийн
+utility class ашиглан дахин хийсэн. Жишээ нь:
+- mx-auto max-w-6xl px-5: контентыг төвд байрлуулж, дээд өргөнийг хязгаарласан.
+- grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3: дэлгэцийн хэмжээнээс
+  хамаарч 1, 2, 3 баганатай responsive grid үүсгэсэн.
+- flex, items-center, justify-between, gap-5: navbar болон хэсгүүдийн
+  байрлалыг тохируулсан.
+- rounded-2xl, border, shadow-sm, hover:-translate-y-1: card-ийн булан,
+  хүрээ, сүүдэр, hover хөдөлгөөнийг өгсөн.
+- dark:bg-slate-950, dark:text-slate-100 зэрэг class-ууд нь dark theme-ийн
+  үеийн өнгийг заасан.
+
+Tailwind хувилбарын бүтэц мөн navbar, танилцуулах header, 6 карттай gallery,
+холбоо барих form, footer гэсэн таван үндсэн хэсэгтэй. Bootstrap-ийн card
+class-ийг ашиглаагүй бөгөөд Tailwind-ийн utility class-уудаар бүрэлдэхүүн
+бүрийн загварыг шууд HTML дээр тодорхойлсон.
+
+lab8/tailwind/input.css дотор Tailwind-ийн тусгай тохиргоо бий:
+- @import "tailwindcss" нь Tailwind framework-ийг оруулна.
+- @theme дотор brand, brand-deep, brand-accent өнгөнүүдийг өөрийн token
+  болгон зарласан. Дараа нь text-brand, bg-brand зэрэг class-ууд эдгээрийг
+  ашиглана.
+- @custom-variant dark (...) нь data-theme="dark" элементийн доторх
+  dark: class-уудыг ажиллуулна.
+- @layer base дотор үндсэн body фонтыг DM Sans, h1-h3 гарчгийг Georgia
+  болгон тохируулсан.
+- @layer components дотор дахин ашиглах .tw-eyebrow, .tw-button,
+  .tw-card гэсэн өөрийн component class-уудыг @apply ашиглан үүсгэсэн.
+
+Tailwind-ийн style.css нь гараар бичсэн үндсэн файл биш. package.json-ийн
+дараах script input.css-ийг уншаад ашиглагдсан class-уудаас CSS үүсгэн,
+minify хийж style.css-д бичнэ:
+
+"build:lab8:tailwind": "tailwindcss -i ./lab8/tailwind/input.css -o ./lab8/tailwind/style.css --minify"
+
+Тиймээс input.css эсвэл Tailwind-ийн HTML class өөрчлөгдвөл npm run
+build:lab8 командыг ажиллуулж style.css-ийг дахин үүсгэнэ. Хөгжүүлэлтийн
+үед npm run watch:lab8:tailwind гэж ажиллуулбал өөрчлөлт бүрийн дараа
+автоматаар build хийнэ.
+
+Tailwind-ийн script.js нь:
+- data-theme атрибутыг light/dark болгож өөрчилнө.
+- Сонгосон theme-ийг localStorage-ийн lab8-tailwind-theme түлхүүрт хадгална.
+- Form submit хийхэд нэр хоосон эсэх, email нь
+  /^[^\s@]+@[^\s@]+\.[^\s@]+$/ хэлбэртэй эсэхийг шалгана.
+- Буруу талбарын data-error мессежийг hidden class-аар харуулна.
+- Бүх талбар зөв бол амжилтын мессеж гаргаж form-ийг цэвэрлэнэ.
+
+11.3 Хоёр хувилбарт нийтлэг хийсэн зүйл
+----------------------------------------
+Хоёр хуудсанд ижил 6 зураг, ижил текст, ижил form-ийн санааг ашигласан.
+Ингэснээр зөвхөн CSS framework-ийн ялгааг харьцуулах боломжтой болсон.
+Мөн:
+- lang="mn", viewport, description meta tag нэмсэн.
+- Зураг бүрт утгыг тайлбарласан alt текст өгсөн.
+- Эхний зураг шууд, бусад зураг loading="lazy" байдлаар ачаална.
+- Navbar нь sticky бөгөөд хуудас доош гүйлгэсэн ч дээд талд харагдана.
+- Dark mode сонголт нь хуудсыг дахин ачаалсны дараа хадгалагдана.
+- Form нь буруу өгөгдөлд тодорхой алдаа, зөв өгөгдөлд амжилтын төлөв
+  харуулна.
+
+11.4 Lab 8-ийн гол дүгнэлт
+--------------------------
+Bootstrap нь navbar, card, form, grid зэрэг бэлэн component-уудтай тул
+хурдан угсрахад хялбар. Харин Tailwind нь олон жижиг utility class ашигладаг
+тул HTML урт болох боловч дизайн, зай, өнгө, responsive төлөвийг илүү
+нарийн удирдах боломжтой.
+
+Энэ лабораторид Bootstrap-ийн CDN хувилбар болон Tailwind-ийн local build
+хувилбарыг зэрэг хийж, ижил агуулгыг хоёр өөр аргаараа хэрэгжүүлсэн.
+Lab8.html дээрх хүснэгтэд байгаа CSS файл, class-ийн тоо, Lighthouse оноо нь
+эдгээр хоёр хэрэгжүүлэлтийн хэмжилтийн харьцуулалт юм. Lab 8-ийн зорилго нь
+зүгээр нэг фото хуудас хийхээс гадна component-based Bootstrap болон
+utility-first Tailwind-ийн ялгааг бодитоор харуулах явдал юм.
