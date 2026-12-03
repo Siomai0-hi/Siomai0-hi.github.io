@@ -1,4 +1,4 @@
-import { photos } from "../../lab-shared/photos.js";
+import { photos } from "./photos.js";
 import { validateName } from "../../lab9/js/validators.js";
 import { FeaturedAlbum } from "./album.js";
 import { places, filterByPlace, newestFirst, searchPhotos } from "./photoTools.js";
@@ -41,14 +41,30 @@ query.addEventListener("input", render);
 place.addEventListener("change", render);
 order.addEventListener("change", render);
 form.addEventListener("input", ({ target }) => target.setCustomValidity(""));
-form.addEventListener("submit", event => {
+form.addEventListener("submit", async event => {
   event.preventDefault();
-  const { title, place: location, date } = form.elements;
+  const submit = form.querySelector("button");
+  if (submit.disabled) return;
+  const { title, place: location, date, image } = form.elements;
   for (const field of [title, location]) {
     field.setCustomValidity(validateName(field.value) ? "" : "2–50 тэмдэгтээр, тоогүй бичнэ үү.");
   }
   if (!form.reportValidity()) return;
-  const added = album.add({ title: title.value.trim(), place: location.value.trim(), date: date.value });
+  const file = image.files[0];
+  const src = URL.createObjectURL(file);
+  for (const field of form.elements) field.disabled = true;
+  try {
+    const preview = new Image();
+    preview.src = src;
+    await preview.decode();
+  } catch {
+    URL.revokeObjectURL(src);
+    image.setCustomValidity("Энэ файлыг зураг болгон нээж чадсангүй. Өөр зураг сонгоно уу.");
+  } finally {
+    for (const field of form.elements) field.disabled = false;
+  }
+  if (!form.reportValidity()) return;
+  const added = album.add({ title: title.value.trim(), place: location.value.trim(), date: date.value, src });
   form.reset();
   query.value = place.value = "";
   order.value = "all";
