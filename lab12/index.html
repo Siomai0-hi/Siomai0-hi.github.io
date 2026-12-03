@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Сугалааны дугаар шалгах · Веб зохиомжийн лаборатори 12">
+  <link rel="icon" href="data:,">
+  <title>Сугалааны дугаар шалгах · Лаб 12</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="top"><a href="../index.html">← Лабораторийн ажлууд</a><span>Лаб 12</span></header>
+  <main>
+    <h1>Сугалааны дугаар шалгах</h1>
+    <p class="intro">Зургаан оронтой дугааруудаа зай, таслал эсвэл шинэ мөрөөр тусгаарлан оруулна уу.</p>
+    <div class="split">
+      <form class="panel stack"><label>Сугалааны дугаарууд<textarea id="numbers" rows="4" required>000001, 000002, 000003, 000004, 000005</textarea></label>
+      <label>Зэрэг шалгах хүсэлтийн тоо<input id="limit" type="number" value="3" min="1" max="20" required></label>
+      <div class="actions"><button id="submit">Шалгах</button><button class="secondary" type="button" id="cancel" disabled>Цуцлах</button></div></form>
+      <section class="panel"><h2>Шалгалтын хариу</h2><p id="status" role="status">Шалгах дугааруудаа оруулна уу.</p><ol id="results"></ol></section>
+    </div>
+    <section class="panel benchmark"><h2>Хугацааны туршилт</h2><p>Таван дугаарыг тус бүр 200 мс-д шалгах жишиг сервер дээр гурван горимыг харьцуулна.</p>
+      <button class="secondary" type="button" id="benchmark">Хугацааг хэмжих</button>
+      <p id="bench-status" role="status"></p>
+      <table hidden><caption>Таван дугаар шалгасан хугацаа</caption><thead><tr><th>Зэрэг хүсэлт</th><th>Онолын</th><th>Хэмжсэн</th></tr></thead><tbody></tbody></table>
+    </section>
+    <p><a href="tests/">45 автомат тест ажиллуулах</a></p>
+  </main>
+</body>
+</html>

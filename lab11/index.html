@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Зургийн цомог · Веб зохиомжийн лаборатори 11">
+  <link rel="icon" href="data:,">
+  <title>Зургийн цомог · Лаб 11</title>
+  <link rel="stylesheet" href="../lab-shared/style.css">
+  <link rel="preload" as="image" href="../lab6/img/photo1.jpg" fetchpriority="high">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="top"><a href="../index.html">← Лабораторийн ажлууд</a><span>Лаб 11</span></header>
+  <main>
+    <h1>Зургийн цомог</h1>
+    <p class="intro">Зургийг сонгож томруулна уу. Сумтай товчоор зураг хооронд шилжинэ.</p>
+    <div class="toolbar"><label>Зураг хайх<input id="query" type="search" placeholder="Нэр, газар, шошго"></label></div>
+    <div class="tabs" role="tablist" aria-label="Зургийн ангилал">
+      <button type="button" role="tab" id="all" aria-selected="true" aria-controls="gallery">Бүгд</button>
+      <button type="button" role="tab" id="nature" aria-selected="false" aria-controls="gallery" tabindex="-1">Байгаль</button>
+      <button type="button" role="tab" id="liked" aria-selected="false" aria-controls="gallery" tabindex="-1">Таалагдсан</button>
+    </div>
+    <p id="echo" role="status"></p>
+    <section id="gallery" role="tabpanel" tabindex="0" aria-labelledby="all"><div class="grid" id="cards"></div></section>
+    <dialog aria-labelledby="caption"><img id="large" alt=""><h2 id="caption" aria-live="polite"></h2>
+      <div class="actions"><button id="close" autofocus>Хаах</button><button class="secondary" id="prev">← Өмнөх</button><button class="secondary" id="next">Дараах →</button></div>
+    </dialog>
+  </main>
+</body>
+</html>

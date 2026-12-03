@@ -1,0 +1,7 @@
+@import url("../lab-shared/style.css");
+.benchmark { margin-top: 1.5rem; }
+table { width: 100%; margin-top: 1rem; border-collapse: collapse; }
+caption { text-align: left; font-weight: 600; }
+th, td { text-align: left; border-bottom: 1px solid var(--line); padding: .45rem; }
+#results { padding-left: 1.65rem; overflow-wrap: anywhere; }
+#results li { padding: .25rem 0; }
